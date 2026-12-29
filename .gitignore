@@ -145,4 +145,8 @@ config.yaml
 # Mac
 .DS_Store
 
+# unpublished data (keep local)
+functional_metrics*.csv
 
+# Office lock files
+~$*

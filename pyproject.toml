@@ -47,8 +47,13 @@ dependencies = [
     "neo>=0.14.4",
     "quantities>=0.16.4",
     "elephant>=1.1.1",
-    "specparam>=2.0.0",
+    # FOOOF: analysis.FOOOFAnalysis uses the specparam 2.0 API (SpectralModel, get_metrics)
+    "specparam==2.0.0rc7",
     "tensorpac>=0.6.5",
+    # Mixed-effects models (workflow.utils.fetch_functions)
+    "statsmodels",
+    "patsy",
+    "seaborn",
 ]
 
 [project.optional-dependencies]

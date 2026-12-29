@@ -918,8 +918,11 @@ class PhaseAmplitudeCoupling(dj.Computed):
 
         # break data into epochs (data = num_epochs x epoch_len)
         epoch_len = int(fs * dt)  # number of samples in each epoch
-        num_epochs = int(len(trace) // epoch_len)
-        data = trace[:num_epochs * epoch_len].reshape((num_epochs, epoch_len)) # cut off excess samples if dt not perfectly divisible
+        num_epochs = int(len(trace) // epoch_len)  # ensure at least one epoch
+        if num_epochs == 0:
+            data = trace[np.newaxis, :]  # add a new axis to make it 2D
+        else:
+            data = trace[:num_epochs * epoch_len].reshape((num_epochs, epoch_len)) # cut off excess samples if dt not perfectly divisible
 
         # initialize PAC object
         # define PAC object
@@ -941,6 +944,9 @@ class PhaseAmplitudeCoupling(dj.Computed):
         pha_vec = p.xvec  # phase frequency bin (center frequencies)
         amp_vec = p.yvec  # amplitude frequency bin (center frequencies)
         pvalues = p.pvalues  # average p-values across epochs (shape: num_amp, num_phase) (done with null distribution from permutations)
+
+        if pvalues is None:
+            pvalues = np.full(pac.shape[:-1], np.nan)  # if p-values are not available, fill with NaN
 
         # initialize preferred phase object
         if dcomplex == 'wavelet':
